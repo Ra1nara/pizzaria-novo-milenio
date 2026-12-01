@@ -688,6 +688,8 @@ html.mt-aberto{overflow:hidden}
 @media (max-width:359px){
   .banda .wrap{flex-wrap:wrap}
   .precos{flex-wrap:wrap;row-gap:8px}
+  /* Etapa 16.1 — "Delivery"/"Retirada" empilhados: lado a lado, "RETIRADA" na fonte real não cabia em 320px */
+  .pd-opcoes{grid-template-columns:minmax(0,1fr)}
 }
 
 /* Etapa 8.1 — hero: botões "Pedir pelo WhatsApp" + "Ver cardápio" */
