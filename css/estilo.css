@@ -831,3 +831,12 @@ a.btn[aria-disabled="true"],a.btn[aria-disabled="true"]:hover,
 .topo-carrinho:disabled,.topo-carrinho:disabled:hover{background:#fff;color:#8A847C;border-color:#CFCAC2;cursor:not-allowed}
 .topo-carrinho:disabled .tc-n{background:#E4E1DA;color:#5A544D}
 .nm-toast-acao:disabled{opacity:.6;cursor:not-allowed}
+
+/* Etapa 14 — rodapé de "Dados do pedido" em tablet (768–1023 px): o total e os
+   dois botões não cabiam numa linha e o "Total do pedido" ficava com largura zero,
+   sobrepondo "Voltar ao carrinho". Nessa faixa usa o mesmo arranjo do celular. */
+@media (min-width:768px) and (max-width:1023px){
+  .pd-rodape{flex-wrap:wrap}
+  .pd-rodape .pd-total{flex:1 1 100%}
+  .pd-rodape .cr-botoes{flex:1 1 100%;display:grid;grid-template-columns:.8fr 1.2fr}
+}

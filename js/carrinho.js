@@ -154,6 +154,7 @@
   /* ---------- Abrir / fechar ---------- */
   function abrir(origem) {
     if (window.NM_HORARIO && !window.NM_HORARIO.aberto()) return; // Etapa 13: loja fechada não abre o carrinho
+    if (toast) { clearTimeout(timerToast); toast.classList.remove("on"); } // aviso "Adicionado…" some ao abrir o carrinho
     gatilho = origem || document.activeElement;
     el.status.textContent = "";
     ultimoRemovido = null;
