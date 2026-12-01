@@ -14,7 +14,9 @@
    Forma de pagamento: só a preferência informada pela pessoa (Pix, Dinheiro,
    Cartão de débito, Cartão de crédito, Outro). NÃO há pagamento, cobrança,
    Pix automático ou integração: o pagamento é combinado pelo WhatsApp.
-   NÃO calcula taxa, área ou tempo de entrega.
+   Delivery (confirmado na Etapa 13): não há taxa de entrega nem valor
+   mínimo; o prazo é informado pelo WhatsApp. Nada disso entra no cálculo.
+   Área de entrega: ainda não confirmada (não é verificada aqui).
    Carregado ANTES de js/carrinho.js (trata o "voltar" primeiro).
    ===================================================================== */
 (function (raiz) {
@@ -178,6 +180,7 @@
   /* ---------- Navegação Carrinho ⇄ Dados ---------- */
   function irParaDados() {
     if (!SEL.totalItens()) return;
+    if (raiz.NM_HORARIO && !raiz.NM_HORARIO.aberto()) return; // Etapa 13: loja fechada
     tituloCarrinho = titulo.textContent;
     preencher();
     renderResumo();
@@ -250,7 +253,7 @@
     campo("numero").required = delivery;
     form.querySelector(".pd-escolha").hidden = delivery || retirada;
     var nota = dlg.querySelector(".pd-nota");
-    if (nota) nota.hidden = retirada; // taxa de entrega só faz sentido no Delivery
+    if (nota) nota.hidden = retirada; // aviso de entrega (taxa/prazo) só no Delivery
     Array.prototype.forEach.call(form.querySelectorAll(".pd-op"), function (l) {
       l.classList.toggle("ativo", l.querySelector("input").value === tipo);
     });
@@ -298,6 +301,7 @@
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
+    if (raiz.NM_HORARIO && !raiz.NM_HORARIO.aberto()) return; // Etapa 13: loja fechada não envia
     tentou = true;
     var v = PED.confirmar();
     if (!v.valido) { caixaOk.hidden = true; mostrarErros(v.erros, true); return; }
@@ -378,7 +382,7 @@
       (r.totalDefinido
         ? '<div class="mt-res-linha cr-res-total"><span>Total do pedido</span><strong><span class="rs">R$</span>' + r.subtotalConhecido + "</strong></div>"
         : '<div class="mt-res-linha cr-res-total"><span>Total do pedido</span><strong class="cr-a-confirmar">A confirmar</strong></div>') +
-      '<p class="pd-nota"' + (PED.dados().recebimento === "retirada" ? " hidden" : "") + '>O total não inclui taxa de entrega.</p>' +
+      '<p class="pd-nota"' + (PED.dados().recebimento === "retirada" ? " hidden" : "") + '>Não há taxa de entrega. O prazo de entrega será informado pelo WhatsApp.</p>' +
       "</div>";
     resumoEl.innerHTML = h;
     var totalTxt = r.totalDefinido ? "R$ " + r.subtotalConhecido : "a confirmar";

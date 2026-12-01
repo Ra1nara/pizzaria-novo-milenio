@@ -148,11 +148,12 @@
       el.totalNota.textContent = "Subtotal conhecido R$ " + r.subtotalConhecido;
       el.total.parentNode.classList.add("a-confirmar");
     }
-    el.avancar.disabled = vazio;
+    el.avancar.disabled = vazio || !!(window.NM_HORARIO && !window.NM_HORARIO.aberto()); // Etapa 13
   }
 
   /* ---------- Abrir / fechar ---------- */
   function abrir(origem) {
+    if (window.NM_HORARIO && !window.NM_HORARIO.aberto()) return; // Etapa 13: loja fechada não abre o carrinho
     gatilho = origem || document.activeElement;
     el.status.textContent = "";
     ultimoRemovido = null;
@@ -172,6 +173,8 @@
     if (gatilho && document.body.contains(gatilho) && gatilho.focus) gatilho.focus();
   });
   window.addEventListener("popstate", function () { if (dlg.open) { viaHistorico = true; dlg.close(); } });
+  // Etapa 13: virada do horário com o carrinho aberto atualiza o botão "Avançar"
+  document.addEventListener("nm:horario", function () { if (dlg.open) render(); });
   dlg.addEventListener("click", function (e) { if (e.target === dlg) fechar(); });
   Array.prototype.forEach.call(dlg.querySelectorAll("[data-cr-fechar]"), function (b) { b.addEventListener("click", fechar); });
   acessos.forEach(function (b) { b.addEventListener("click", function () { abrir(b); }); });

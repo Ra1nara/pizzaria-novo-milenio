@@ -47,6 +47,7 @@
           <a class="btn btn-zap hero-montar" href="#cardapio">Montar meu pedido <span aria-hidden="true">→</span></a>
           <a class="btn btn-linha hero-cardapio" href="#cardapio">Ver cardápio <span aria-hidden="true">→</span></a>
         </div>
+        <p class="aviso-fechado aviso-hero" data-aviso-fechado hidden><strong>Loja fechada</strong> <span data-aviso-texto>Pedidos pelo site disponíveis a partir das 17:50.</span></p>
         <p class="hero-fones">(11) 96224-8186 · ou ligue <a href="tel:+551131595191">3159-5191</a> / <a href="tel:+551131515502">3151-5502</a></p>
       </div>
     </div>
@@ -97,6 +98,7 @@
     </aside>
 
     <div class="lista-area">
+      <p class="aviso-fechado aviso-lista" data-aviso-fechado hidden><strong>Loja fechada</strong> <span data-aviso-texto>Pedidos pelo site disponíveis a partir das 17:50.</span></p>
       <p class="status" role="status" aria-live="polite"></p>
       <div id="lista"><noscript><p class="vazio">Para ver o cardápio, ative o JavaScript do navegador ou peça pelo WhatsApp (11) 96224-8186.</p></noscript></div>
       <div class="fim-lista">
@@ -132,7 +134,7 @@
 <!-- ============================ CTA FINAL ============================ -->
 <section class="cta-final" data-cta-final aria-labelledby="h-final">
   <div class="wrap">
-    <div><h2 id="h-final">Já escolheu sua pizza?</h2><p>Monte seu pedido pelo site e envie pelo WhatsApp.</p></div>
+    <div><h2 id="h-final">Já escolheu sua pizza?</h2><p>Monte seu pedido pelo site e envie pelo WhatsApp.</p><p class="aviso-fechado aviso-cta" data-aviso-fechado hidden><strong>Loja fechada</strong> <span data-aviso-texto>Pedidos pelo site disponíveis a partir das 17:50.</span></p></div>
     <a data-cta-pedido class="btn btn-branco" href="#cardapio">Montar meu pedido <span aria-hidden="true">→</span></a>
   </div>
 </section>
@@ -216,6 +218,7 @@
   </div>
 
   <footer class="mt-rodape">
+    <p class="aviso-fechado aviso-painel" data-aviso-fechado hidden><strong>Loja fechada</strong> <span data-aviso-texto>Pedidos pelo site disponíveis a partir das 17:50.</span></p>
     <div class="mt-preco"><small></small><strong></strong></div>
     <div class="mt-acao">
       <button type="button" class="btn btn-zap mt-adicionar" disabled>Adicionar pizza</button>
@@ -250,6 +253,7 @@
   </div>
 
   <footer class="mt-rodape cr-rodape" data-view-pane="carrinho">
+    <p class="aviso-fechado aviso-painel" data-aviso-fechado hidden><strong>Loja fechada</strong> <span data-aviso-texto>Pedidos pelo site disponíveis a partir das 17:50.</span></p>
     <div class="mt-preco cr-total"><small></small><strong></strong></div>
     <div class="cr-botoes">
       <button type="button" class="btn btn-linha cr-continuar" data-cr-fechar>Continuar comprando</button>
@@ -357,6 +361,7 @@
   </div>
 
   <footer class="mt-rodape cr-rodape pd-rodape" data-view-pane="dados">
+    <p class="aviso-fechado aviso-painel" data-aviso-fechado hidden><strong>Loja fechada</strong> <span data-aviso-texto>Pedidos pelo site disponíveis a partir das 17:50.</span></p>
     <div class="mt-preco cr-total pd-total"></div>
     <div class="cr-botoes">
       <button type="button" class="btn btn-linha" data-pd-voltar>Voltar ao carrinho</button>
@@ -370,16 +375,19 @@
 <!-- Barra de pedido: aparece quando o botão do hero sai da tela; some no CTA final e durante a digitação -->
 <div class="barra" aria-hidden="true">
   <div class="barra-zap">
-    <p class="barra-txt"><small>Monte seu pedido</small><strong>Envio pelo WhatsApp</strong></p>
+    <p class="barra-txt" data-so-aberto><small>Monte seu pedido</small><strong>Envio pelo WhatsApp</strong></p>
+    <p class="barra-txt" data-aviso-fechado hidden><small>Pedidos pelo site</small><strong>a partir das <span data-aviso-hora>17:50</span></strong></p>
     <a data-cta-pedido class="btn btn-zap" href="#cardapio" tabindex="-1">Montar pedido <span aria-hidden="true">→</span></a>
   </div>
   <div class="barra-carrinho">
-    <p class="barra-txt"><small>Seu carrinho</small><strong data-barra-carrinho-txt>0 pizzas</strong></p>
+    <p class="barra-txt" data-so-aberto><small>Seu carrinho</small><strong data-barra-carrinho-txt>0 pizzas</strong></p>
+    <p class="barra-txt" data-aviso-fechado hidden><small>Pedidos pelo site</small><strong>a partir das <span data-aviso-hora>17:50</span></strong></p>
     <button type="button" class="btn btn-zap" data-abrir-carrinho tabindex="-1"><svg class="ico"><use href="#i-sacola"/></svg>Ver carrinho</button>
   </div>
 </div>
 
 <script src="js/config.js"></script>
+<script src="js/horario.js"></script>
 <script src="js/cardapio-dados.js"></script>
 <script src="js/cardapio.js"></script>
 <script src="js/montagem-regras.js"></script>

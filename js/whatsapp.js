@@ -103,6 +103,7 @@
    * clique da pessoa. Retorna { ok, motivo, url }.
    */
   function enviar() {
+    if (raiz.NM_HORARIO && !raiz.NM_HORARIO.aberto()) return { ok: false, motivo: "fechado" }; // Etapa 13
     var v = ped().validar();
     if (!v.valido) return { ok: false, motivo: "dados" };
     if (!sel().totalItens()) return { ok: false, motivo: "vazio" };

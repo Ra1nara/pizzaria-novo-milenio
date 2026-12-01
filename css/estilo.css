@@ -806,3 +806,28 @@ html.mt-aberto{overflow:hidden}
   .barra-txt strong{font-size:min(16px,4.1vw)}
   .barra .btn{padding:0 min(18px,3.4vw);font-size:min(15px,3.9vw)}
 }
+
+/* =====================================================================
+   ETAPA 13 — LOJA FECHADA (pedidos pelo site antes das 17:50 / após 01:00)
+   Os botões de pedido continuam visíveis, mas desativados.
+   O bloqueio real está em js/horario.js (não depende deste CSS).
+   ===================================================================== */
+.aviso-fechado{display:block;padding:10px 12px;background:#fff;border-left:4px solid var(--vermelho);font-size:14.5px;line-height:1.35;color:var(--texto)}
+.aviso-fechado strong{display:block;font-stretch:var(--semi);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--vermelho-esc)}
+.aviso-fechado[hidden],.barra-txt[hidden]{display:none}
+.aviso-lista{margin-bottom:14px;background:var(--papel)}
+.aviso-cta{margin-top:14px;background:rgba(255,255,255,.14);border-left-color:#fff;color:#fff}
+.aviso-cta strong{color:#fff}
+.aviso-painel{flex:1 1 100%;order:-1;padding:8px 10px;font-size:13.5px;background:var(--papel)}
+.loja-fechada .mt-rodape{flex-wrap:wrap}
+.loja-fechada [data-so-aberto]{display:none}
+
+/* Botões/links de pedido desativados */
+a.btn[aria-disabled="true"],a.btn[aria-disabled="true"]:hover,
+.btn:disabled,.btn:disabled:hover{background:#CFCAC2;color:#4A453F;border-color:transparent;cursor:not-allowed;transform:none}
+.cta-final a.btn[aria-disabled="true"],.cta-final a.btn[aria-disabled="true"]:hover{background:rgba(255,255,255,.22);color:#fff;border-color:rgba(255,255,255,.55)}
+.fim-lista a[aria-disabled="true"],.fim-lista a[aria-disabled="true"]:hover{color:#8A847C;cursor:not-allowed}
+.btn-escolher:disabled,.btn-escolher:disabled:hover{background:#fff;color:#8A847C;border-color:#CFCAC2;cursor:not-allowed;transform:none}
+.topo-carrinho:disabled,.topo-carrinho:disabled:hover{background:#fff;color:#8A847C;border-color:#CFCAC2;cursor:not-allowed}
+.topo-carrinho:disabled .tc-n{background:#E4E1DA;color:#5A544D}
+.nm-toast-acao:disabled{opacity:.6;cursor:not-allowed}

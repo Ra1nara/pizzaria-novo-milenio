@@ -60,6 +60,7 @@
 
   /* ---------- Abrir / fechar ---------- */
   function abrir(numero, origemBotao) {
+    if (window.NM_HORARIO && !window.NM_HORARIO.aberto()) return; // Etapa 13: loja fechada não inicia montagem
     var n = String(numero).padStart(2, "0");
     if (!R.sabor(n)) return;
     if (!rascunho || rascunho.origem !== n) rascunho = novoRascunho(n);
@@ -194,8 +195,9 @@
     el.preco.parentNode.classList.remove("a-confirmar");
 
     // Botão final
-    var motivo = !t ? "Escolha o tamanho" : !nums.length ? "Escolha pelo menos 1 sabor" : !v.valida ? "Ajuste os sabores" : "";
-    el.adicionar.disabled = !!motivo;
+    var fechada = window.NM_HORARIO && !window.NM_HORARIO.aberto(); // Etapa 13: aviso "Loja fechada" no rodapé
+    var motivo = fechada ? "" : !t ? "Escolha o tamanho" : !nums.length ? "Escolha pelo menos 1 sabor" : !v.valida ? "Ajuste os sabores" : "";
+    el.adicionar.disabled = !!motivo || fechada;
     el.status.textContent = motivo;
   }
 
@@ -286,6 +288,9 @@
     if (item.quantidade > 1) linhas.push("No carrinho: " + item.quantidade + " iguais a esta");
     if (NM.carrinho && NM.carrinho.confirmar) NM.carrinho.confirmar({ titulo: "Pizza adicionada ao carrinho!", linhas: linhas });
   });
+
+  // Virada do horário com a montagem aberta: atualiza o botão "Adicionar pizza"
+  document.addEventListener("nm:horario", function () { if (dlg.open) render(); });
 
   NM.montagem = { abrir: abrir, fechar: fechar };
 })();

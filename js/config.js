@@ -29,14 +29,24 @@ window.NM_CONFIG = {
     servicos: ["Delivery", "Retirada"]
   },
 
-  /* Horário oficial: todos os dias, 18:00 à 01:00 (encerra à 01:00).
-     Não há horários diferentes por dia. Nesta etapa não existe lógica de
-     aberto/fechado — o dado fica aqui para ser reutilizado depois. */
+  /* Horário oficial da loja: todos os dias, 18:00 à 01:00 (encerra à 01:00).
+     Não há horários diferentes por dia. É o texto exibido no site. */
   horario: {
     todosOsDias: true,
     abre: "18:00",
     fecha: "01:00",
     exibicao: "Todos os dias, das 18:00 à 01:00"
+  },
+
+  /* Pedidos pelo site (Etapa 13 — regra definida para o site):
+     liberados das 17:50 até 00:59:59; da 01:00 às 17:49:59 a loja aparece
+     fechada e a entrada no pedido fica bloqueada (o cardápio continua aberto).
+     Hora de São Paulo, calculada no aparelho da pessoa (js/horario.js). */
+  pedidosPeloSite: {
+    abre: "17:50",
+    fecha: "01:00",
+    fusoHorario: "America/Sao_Paulo",
+    avisoFechado: "Pedidos pelo site disponíveis a partir das 17:50."
   },
 
   /* Regras oficiais de sabores por tamanho — usadas pela montagem (js/montagem-regras.js). */
