@@ -842,3 +842,10 @@ a.btn[aria-disabled="true"],a.btn[aria-disabled="true"]:hover,
   .pd-rodape .pd-total{flex:1 1 100%}
   .pd-rodape .cr-botoes{flex:1 1 100%;display:grid;grid-template-columns:.8fr 1.2fr}
 }
+
+/* Atualização de contato/entrega — bloco "Entrega" em "Onde estamos" */
+.entrega-info{margin-top:18px;padding:14px 16px;background:#fff;border-left:4px solid var(--verde-esc)}
+.entrega-info h3{font-stretch:var(--semi);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--verde-esc);margin-bottom:4px}
+.entrega-info p{font-size:15px;line-height:1.45;color:var(--texto)}
+/* Passo 3 (Delivery): informações de entrega sempre visíveis no formulário */
+.pd-entrega-info{margin:0 0 14px;padding:10px 12px;background:var(--papel);border-left:4px solid var(--verde-esc);font-size:14px;line-height:1.45;color:var(--texto)}

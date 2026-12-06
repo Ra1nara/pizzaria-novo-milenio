@@ -14,9 +14,9 @@
    Forma de pagamento: só a preferência informada pela pessoa (Pix, Dinheiro,
    Cartão de débito, Cartão de crédito, Outro). NÃO há pagamento, cobrança,
    Pix automático ou integração: o pagamento é combinado pelo WhatsApp.
-   Delivery (confirmado na Etapa 13): não há taxa de entrega nem valor
-   mínimo; o prazo é informado pelo WhatsApp. Nada disso entra no cálculo.
-   Área de entrega: ainda não confirmada (não é verificada aqui).
+   Delivery (informado pela pizzaria): raio de até 7 km, entrega sujeita a
+   taxa (valor não informado), sem valor mínimo; o prazo é informado pelo
+   WhatsApp. Nada disso entra no cálculo nem é verificado aqui.
    Carregado ANTES de js/carrinho.js (trata o "voltar" primeiro).
    ===================================================================== */
 (function (raiz) {
@@ -254,6 +254,7 @@
     form.querySelector(".pd-escolha").hidden = delivery || retirada;
     var nota = dlg.querySelector(".pd-nota");
     if (nota) nota.hidden = retirada; // aviso de entrega (taxa/prazo) só no Delivery
+    if (naTelaDeDados) renderResumo(); // rótulo do total: "Total dos produtos" no Delivery
     Array.prototype.forEach.call(form.querySelectorAll(".pd-op"), function (l) {
       l.classList.toggle("ativo", l.querySelector("input").value === tipo);
     });
@@ -356,6 +357,8 @@
 
   /* ---------- Resumo compacto (valores vindos do estado do carrinho) ---------- */
   function renderResumo() {
+    // Delivery: a taxa de entrega é confirmada pelo WhatsApp, então o valor é só dos produtos
+    var rotuloTotal = PED.dados().recebimento === "delivery" ? "Total dos produtos" : "Total do pedido";
     var itens = SEL.listarDetalhado(), r = SEL.resumo(), pc = r.porCategoria;
     var pizzas = itens.filter(function (i) { return i.categoria === "pizza"; });
     var bebidas = itens.filter(function (i) { return i.categoria === "bebida"; });
@@ -380,16 +383,16 @@
       (pc.pizzas.quantidade ? '<div class="mt-res-linha"><span>Subtotal das pizzas</span><strong><span class="rs">R$</span>' + pc.pizzas.subtotalConhecido + "</strong></div>" : "") +
       (pc.bebidas.quantidade ? '<div class="mt-res-linha"><span>Bebidas</span><strong><span class="rs">R$</span>' + pc.bebidas.subtotalConhecido + "</strong></div>" : "") +
       (r.totalDefinido
-        ? '<div class="mt-res-linha cr-res-total"><span>Total do pedido</span><strong><span class="rs">R$</span>' + r.subtotalConhecido + "</strong></div>"
-        : '<div class="mt-res-linha cr-res-total"><span>Total do pedido</span><strong class="cr-a-confirmar">A confirmar</strong></div>') +
-      '<p class="pd-nota"' + (PED.dados().recebimento === "retirada" ? " hidden" : "") + '>Não há taxa de entrega. O prazo de entrega será informado pelo WhatsApp.</p>' +
+        ? '<div class="mt-res-linha cr-res-total"><span>' + rotuloTotal + '</span><strong><span class="rs">R$</span>' + r.subtotalConhecido + "</strong></div>"
+        : '<div class="mt-res-linha cr-res-total"><span>' + rotuloTotal + '</span><strong class="cr-a-confirmar">A confirmar</strong></div>') +
+      '<p class="pd-nota"' + (PED.dados().recebimento === "retirada" ? " hidden" : "") + '>Entregamos em um raio de até 7 km. As entregas estão sujeitas à cobrança de taxa e não possuem valor mínimo para pedidos. Consulte o prazo estimado diretamente pelo WhatsApp.</p>' +
       "</div>";
     resumoEl.innerHTML = h;
     var totalTxt = r.totalDefinido ? "R$ " + r.subtotalConhecido : "a confirmar";
     resumoLinha.textContent = plural(r.totalItens, "item", "itens") + " · " + totalTxt;
     totalEl.innerHTML = r.totalDefinido
-      ? '<small>Total do pedido · ' + plural(r.totalItens, "item", "itens") + '</small><strong><span class="rs">R$</span>' + r.subtotalConhecido + "</strong>"
-      : '<small>Total do pedido</small><strong class="cr-a-confirmar">A confirmar</strong>';
+      ? '<small>' + rotuloTotal + ' · ' + plural(r.totalItens, "item", "itens") + '</small><strong><span class="rs">R$</span>' + r.subtotalConhecido + "</strong>"
+      : '<small>' + rotuloTotal + '</small><strong class="cr-a-confirmar">A confirmar</strong>';
   }
 
   // Se o carrinho mudar com a tela de dados aberta (não deveria), mantém o resumo coerente

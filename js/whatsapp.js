@@ -87,7 +87,14 @@
     L.push("*Resumo*");
     if (pc.pizzas.quantidade) L.push("Subtotal das pizzas: R$ " + pc.pizzas.subtotalConhecido);
     if (pc.bebidas.quantidade) L.push("Bebidas: R$ " + pc.bebidas.subtotalConhecido);
-    L.push("Total do pedido: " + (r.totalDefinido ? "R$ " + r.subtotalConhecido : "a confirmar"));
+    var totalTxt = r.totalDefinido ? "R$ " + r.subtotalConhecido : "a confirmar";
+    if (c.recebimento === "retirada") {
+      L.push("Total do pedido: " + totalTxt);
+    } else {
+      // Delivery: a entrega tem taxa (valor não informado) — o total é só dos produtos
+      L.push("Total dos produtos: " + totalTxt);
+      L.push("Taxa de entrega: a confirmar pelo WhatsApp.");
+    }
     L.push("");
     // Somente a forma escolhida pela pessoa (validada antes do envio)
     L.push("Forma de pagamento: " + (p.pagamento && p.pagamento.rotulo ? p.pagamento.rotulo : "a confirmar pelo WhatsApp."));
