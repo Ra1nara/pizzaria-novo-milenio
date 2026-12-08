@@ -17,11 +17,6 @@ window.NM_CONFIG = {
       exibicao: "(11) 96224-8186",
       link: "https://wa.me/5511962248186"
     },
-    // DDD dos fixos ainda não confirmado (presumido 11 apenas no link de discagem)
-    telefones: [
-      { exibicao: "3159-5191", link: "tel:+551131595191" },
-      { exibicao: "3151-5502", link: "tel:+551131515502" }
-    ],
     instagram: {
       usuario: "@pizzaria_novomilenio",
       link: "https://www.instagram.com/pizzaria_novomilenio/"

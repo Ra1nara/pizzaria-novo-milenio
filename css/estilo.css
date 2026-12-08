@@ -93,7 +93,7 @@ ul{padding:0;list-style:none}
 .hero-pedido{margin-top:20px;display:grid;gap:10px}
 .hero-pedido .btn{min-height:54px;font-size:17px;width:100%}
 .hero-fones{font-size:14px;color:var(--texto-2);text-align:center}
-.hero-fones a{font-weight:600;color:var(--texto);text-decoration:none;border-bottom:1px solid var(--divisor);font-variant-numeric:tabular-nums}
+.hero-fones a{font-weight:600;color:var(--texto);text-decoration:none;border-bottom:1px solid var(--divisor);font-variant-numeric:tabular-nums;white-space:nowrap}
 .hero-fones a:hover{border-bottom-color:var(--texto)}
 @media (min-width:768px){
   .hero-pedido{grid-template-columns:auto 1fr;align-items:center;gap:18px}
@@ -695,7 +695,6 @@ html.mt-aberto{overflow:hidden}
 /* Etapa 8.1 — hero: botões "Pedir pelo WhatsApp" + "Ver cardápio" */
 .hero-botoes{display:grid;gap:10px}
 @media (min-width:768px){.hero-botoes{display:flex;flex-wrap:wrap;gap:12px}}
-.hero-fones a{white-space:nowrap} /* telefone não quebra no meio ao lado dos dois botões */
 
 /* Etapa 8.1 — confirmação ao adicionar (título, linhas e "Ver carrinho") */
 .nm-toast{visibility:hidden;transition:opacity .2s,transform .2s,visibility 0s linear .2s}
@@ -849,3 +848,24 @@ a.btn[aria-disabled="true"],a.btn[aria-disabled="true"]:hover,
 .entrega-info p{font-size:15px;line-height:1.45;color:var(--texto)}
 /* Passo 3 (Delivery): informações de entrega sempre visíveis no formulário */
 .pd-entrega-info{margin:0 0 14px;padding:10px 12px;background:var(--papel);border-left:4px solid var(--verde-esc);font-size:14px;line-height:1.45;color:var(--texto)}
+/* Frase de tradição no HERO, logo abaixo do título: destaque discreto, abaixo da marca */
+.hero-historia{margin-top:16px;max-width:34em;padding-left:12px;border-left:3px solid var(--verde);font-size:15px;line-height:1.45;color:var(--texto-2)}
+.hero-historia strong{display:block;margin-bottom:2px;font-stretch:var(--semi);font-weight:700;font-size:clamp(15px,4.7vw,16.5px);line-height:1.3;color:var(--verde-esc)}
+@media (min-width:768px){
+  .hero-historia{margin-top:20px;font-size:16px}
+  .hero-historia strong{font-size:18px}
+}
+
+/* Galeria "Nossas pizzas" (fotos reais da casa) */
+.galeria{padding:44px 0 4px}
+.galeria .faixa{font-size:18px}
+.galeria-grade{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.galeria-grade figure{margin:0;aspect-ratio:1/1;overflow:hidden;border-radius:4px;background:var(--papel)}
+.galeria-grade img{width:100%;height:100%;object-fit:cover;display:block}
+@media (min-width:768px){.galeria-grade{grid-template-columns:repeat(4,1fr);gap:14px}}
+@media (min-width:1024px){.galeria{padding:64px 0 8px}.galeria .faixa{font-size:22px}}
+
+/* Fachada em "Onde estamos", acima do mapa */
+.local-dir{display:grid;gap:16px}
+.fachada{margin:0;border:1px solid var(--divisor);background:#fff}
+.fachada img{display:block;width:100%;height:auto}
