@@ -15,7 +15,7 @@
    Cartão de débito, Cartão de crédito, Outro). NÃO há pagamento, cobrança,
    Pix automático ou integração: o pagamento é combinado pelo WhatsApp.
    Delivery (informado pela pizzaria): raio de até 7 km, entrega sujeita a
-   taxa (valor não informado), sem valor mínimo; o prazo é informado pelo
+   taxa (valor não informado); o prazo é informado pelo
    WhatsApp. Nada disso entra no cálculo nem é verificado aqui.
    Carregado ANTES de js/carrinho.js (trata o "voltar" primeiro).
    ===================================================================== */
@@ -385,7 +385,7 @@
       (r.totalDefinido
         ? '<div class="mt-res-linha cr-res-total"><span>' + rotuloTotal + '</span><strong><span class="rs">R$</span>' + r.subtotalConhecido + "</strong></div>"
         : '<div class="mt-res-linha cr-res-total"><span>' + rotuloTotal + '</span><strong class="cr-a-confirmar">A confirmar</strong></div>') +
-      '<p class="pd-nota"' + (PED.dados().recebimento === "retirada" ? " hidden" : "") + '>Entregamos em um raio de até 7 km. As entregas estão sujeitas à cobrança de taxa e não possuem valor mínimo para pedidos. Consulte o prazo estimado diretamente pelo WhatsApp.</p>' +
+      '<p class="pd-nota"' + (PED.dados().recebimento === "retirada" ? " hidden" : "") + '>Entregamos em um raio de até 7 km. As entregas estão sujeitas à cobrança de taxa, e o prazo estimado será informado pelo WhatsApp.</p>' +
       "</div>";
     resumoEl.innerHTML = h;
     var totalTxt = r.totalDefinido ? "R$ " + r.subtotalConhecido : "a confirmar";
