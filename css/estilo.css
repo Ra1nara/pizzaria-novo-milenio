@@ -869,3 +869,33 @@ a.btn[aria-disabled="true"],a.btn[aria-disabled="true"]:hover,
 .local-dir{display:grid;gap:16px}
 .fachada{margin:0;border:1px solid var(--divisor);background:#fff}
 .fachada img{display:block;width:100%;height:auto}
+
+/* Logo novo no cabeçalho: maior e legível, sempre na proporção original.
+   Cabeçalho do celular passa de 56 para 64 px; no desktop continua com 76 px.
+   Em telas estreitas, menu e carrinho ficam um pouco mais compactos para o logo caber. */
+@media (max-width:959px){:root{--topo:64px}}
+.topo-logo{flex:none}
+.topo-logo img{height:56px;object-fit:contain}
+@media (min-width:960px){.topo-logo img{height:68px}}
+@media (max-width:374px){
+  .topo-logo img{height:48px}
+  .topo .wrap{gap:8px}
+  .topo nav{gap:0}
+  .topo nav a{padding:0 4px;font-size:12px;letter-spacing:.02em}
+  .topo-carrinho{padding:0 6px}
+}
+@media (max-width:339px){
+  .topo-logo img{height:44px}
+  .topo .wrap{gap:6px}
+  .topo nav{gap:2px}
+  .topo nav a{padding:0 3px}
+}
+
+/* Selo da marca com o WhatsApp (antes da chamada final) */
+.selo{background:#fff;padding:36px 0 40px;text-align:center}
+.selo-link{display:inline-block;border-radius:6px;transition:transform var(--t)}
+.selo-link img{display:block;width:260px;height:auto}
+.selo-link:hover{transform:translateY(-2px)}
+.selo-link:focus-visible{outline:3px solid var(--verde-esc);outline-offset:6px}
+@media (min-width:768px){.selo{padding:48px 0 56px}.selo-link img{width:300px}}
+@media (prefers-reduced-motion:reduce){.selo-link,.selo-link:hover{transition:none;transform:none}}
