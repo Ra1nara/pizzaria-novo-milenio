@@ -87,7 +87,9 @@ window.NM_CARDAPIO = {
     itens: [
       { numero: "01", nome: "CATUPIRY ORIGINAL", preco: "15,00" },
       { numero: "02", nome: "CHOCOLATE", preco: "15,00" },
-      { numero: "03", nome: "MUSSARELA", preco: "15,00" }
+      { numero: "03", nome: "MUSSARELA", preco: "15,00" },
+      { numero: "04", nome: "CHEDDAR", preco: "0,00" },
+      { numero: "05", nome: "REQUEIJÃO", preco: "0,00" }
     ]
   },
 
